@@ -1,0 +1,12 @@
+2026-12-23 22:55:33,852 orders.csv loaded: 340249 rows
+2026-12-23 22:55:33,987 step 1 | test orders | before=340249 removed=917 changed=0 after=339332
+2026-12-23 22:55:34,087 step 2 | city spellings | before=339332 removed=0 changed=102084 after=339332
+2026-12-23 22:55:34,291 step 3 | UTC timestamps mixed with IST | before=339332 removed=0 changed=101970 after=339332
+2026-12-23 22:55:34,392 step 4 | refunds as REFUNDED rows with -R suffix | before=339332 removed=10128 changed=0 after=329204
+2026-12-23 22:55:35,311 step 5 | exact duplicate order rows | before=329204 removed=2069 changed=0 after=327135
+2026-12-23 22:55:36,104 step 6 | same order logged in app and legacy_pos | before=327135 removed=1493 changed=0 after=325642
+2026-12-23 22:55:36,188 step 7 | refund rows logged in both systems | before=10128 removed=123 changed=0 after=10005
+2026-12-23 22:55:36,222 step 8 | refunds with no matching order | before=10005 removed=0 changed=0 after=10005
+2026-12-23 22:55:36,309 step 9 | rider city vs order city | before=325642 removed=0 changed=0 after=325642
+2026-12-23 22:55:36,310 step 10 | store city vs order city | before=325642 removed=0 changed=0 after=325642
+2026-12-23 22:55:36,380 step 11 | orders from unknown customers | before=325642 removed=0 changed=0 after=325642

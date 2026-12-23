@@ -1,0 +1,12 @@
+step,issue,rule,rows_before,rows_removed,rows_changed,rows_after,action
+1,test orders,is_test = True,340249,917,0,339332,removed
+2,city spellings,"trim, lowercase, map variants to 4 canonical cities",339332,0,102084,339332,standardised
+3,UTC timestamps mixed with IST,legacy_pos rows ending in 'Z' are UTC: add 5h30m to get IST,339332,0,101970,339332,converted to IST
+4,refunds as REFUNDED rows with -R suffix,"split into refunds table, order_id without '-R', negative GMV kept",339332,10128,0,329204,moved to refunds table
+5,exact duplicate order rows,"identical on all columns after city standardisation, keep first",329204,2069,0,327135,removed
+6,same order logged in app and legacy_pos,"duplicate order_id after IST conversion, keep the app row",327135,1493,0,325642,removed
+7,refund rows logged in both systems,"duplicate on linked order_id, refund amount and IST time, keep first",10128,123,0,10005,removed
+8,refunds with no matching order,order_id must exist in cleaned orders,10005,0,0,10005,removed if any
+9,rider city vs order city,rider_id must be in riders.csv and in the same city as the order,325642,0,0,325642,"checked, 0 means clean"
+10,store city vs order city,store_id must be in stores.csv and in the same city as the order,325642,0,0,325642,"checked, 0 means clean"
+11,orders from unknown customers,customer_id must be in customers.csv,325642,0,0,325642,removed if any

@@ -1,0 +1,13 @@
+q,question,answer,query
+Q1,Delivered orders after cleaning (all 16 weeks),"316,981",orders_clean.csv: count where status = 'DELIVERED'
+Q2,"Net GMV by city since launch, ranked (INR)","1. Bengaluru 32,123,772; 2. Mumbai 29,164,027; 3. Gurugram 17,017,373; 4. Hyderabad 16,815,853","delivered, since launch: sum(gmv) minus refunded GMV linked by order_id, group by city"
+Q3,Night share of orders since launch (%),16.89,"delivered, since launch: mean(hour_ist < 4)"
+Q4,"Average order value, night / day (INR)",night 475.08 / day 575.30,"delivered, since launch: mean(gmv) by band"
+Q5,"On-time %, night / day",night 80.31 / day 66.58,"delivered_minutes <= promised_minutes, mean by band"
+Q6,"Contribution margin per order, night / day (INR)",night -21.52 / day 97.17,0.22*(gmv-discount)+fee - rider(hour) - 7 - night store cost (full store x night calendar)
+Q7,City with most negative CM per night order,Hyderabad (-52.14 INR),"mean cm of night orders by city, lowest"
+Q8,Night repeat rate (%),85.72,customers with >=1 night order since launch; share with >=2
+Q9,"Refund rate, night / day (%)",night 2.72 / day 1.81,refunded GMV / GMV by band of original order
+Q10,Duplicate rows removed,"3,685","data_quality_log: steps 5, 6, 7 (order and refund duplicates; test rows excluded)"
+Q11,Raw rows with UTC timestamps,"102,224",raw orders.csv: created_at ends in 'Z'
+Q12,"Night orders per assigned user: free delivery / control, lift","0.7467 / 0.6501, lift 14.86%","night delivered orders since launch / assigned users, by experiment_group"
