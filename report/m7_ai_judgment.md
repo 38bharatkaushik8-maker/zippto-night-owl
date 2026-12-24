@@ -16,8 +16,8 @@
 - **Full rerun:** the cleaning and all five notebooks were run again in a separate copy. The results matched the saved ones.
 - **One margin formula:** the notebooks and the app both take their margin from `src/margin.py`.
 - **Totals that must match:** the night store cost spread over orders adds up to the full ₹2,060,800 (16 stores x 56 nights x ₹2,300).
-- **Limits on the chat:** it can only run a single read-only query, and it is told to say so when the data cannot answer.
-- **Chat score:** not measured yet. `tests/eval_ask.py` will test it on the 12 business questions.
+- **Chat safety:** it can only run a single read-only query. In a test, it blocked every attempt to change data, read files or run a very slow query (`tests/check_chat_safety.py`).
+- **Chat score:** [PLACEHOLDER: chat score on the 12 business questions]
 
 ## Where AI was wrong
 

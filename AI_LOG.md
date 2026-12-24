@@ -19,7 +19,8 @@ How AI was used in this project, and how its work was checked. The summary is in
 | M4 experiment | Group sizes and pre-launch behaviour compared, and 95% confidence intervals | notebook 04 |
 | Forecast | Four methods tested on weeks they had not seen | notebook 05, `outputs/forecast_backtest.csv` |
 | App | All five pages and the four ready-made questions opened without errors | `app/` |
-| Chat | Not scored yet | `tests/eval_ask.py` |
+| Chat safety | 12 unsafe or broken queries were all blocked | `tests/check_chat_safety.py` |
+| Chat answers | Not scored yet | `tests/eval_ask.py` |
 | M6 memo | City figures recalculated from the outputs folder | `report/cfo_memo.md`, `outputs/whatif_city.csv` |
 
 ## Mistakes the AI made
@@ -55,4 +56,6 @@ Decisions I made:
 - Claude reran the whole project in a separate copy. The results matched.
 - Claude drafted the CFO memo, M7 and this log. The 4-week Mumbai trial and the 38-order target in the memo were Claude's suggestions. I kept them, labelled as proposals.
 - Claude found that step 7 of the cleaning log wrongly said all 123 duplicate refunds were in both systems. Only 50 were. The label was fixed, and no numbers changed.
+- Claude drafted the report and the script that builds the PDF. Its tables and code come straight from the outputs folder and notebook 03.
+- Claude measured the effect of the time zone fix (notebook 01): without it, 8,769 night orders would have been counted as day orders.
 - Claude found a typo in the example key file (`MINI_API_KEY`) and corrected it to `GEMINI_API_KEY`.
