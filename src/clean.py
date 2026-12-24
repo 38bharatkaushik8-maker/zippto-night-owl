@@ -1,4 +1,4 @@
-"""Cleaning the Zippto Night Owl raw files (M1 data quality).
+"""Clean the Zippto Night Owl raw files (M1 data quality).
 
 Run from the repo root:
     python src/clean.py
@@ -98,7 +98,7 @@ def main():
     n_orders_before = len(orders)
 
     # 5. Exact duplicate order rows. Case variants of the city (Mumbai vs mumbai)
-    
+    #    hid these until step 2 ran.
     n_exact_orders = int(orders.duplicated().sum())
     orders = orders.drop_duplicates()
     record(5, "exact duplicate order rows",
@@ -185,9 +185,9 @@ def main():
     print(f"Exact duplicate order rows:        {n_exact_orders:,}")
     print(f"Same order in both systems:        {n_cross_orders:,}")
     print(f"Duplicate refund rows:             {n_exact_ref:,}")
-    print(f"Q1  delivered orders after cleaning: {delivered:,}")
-    print(f"Q10 duplicate rows removed (orders + refunds): {dup_total:,}")
-    print(f"Q11 raw rows with UTC timestamps:  {utc_raw:,}")
+    print(f"Delivered orders after cleaning: {delivered:,}")
+    print(f"Duplicate rows removed (orders + refunds): {dup_total:,}")
+    print(f"Raw rows with UTC timestamps:    {utc_raw:,}")
     print(f"Refunds after cleaning:            {len(refunds):,}")
     print(f"Rider/store city failures:         {n_rider_bad} / {n_store_bad}")
     print("Wrote data/clean/, outputs/data_quality_log.csv, outputs/run_log.txt")
