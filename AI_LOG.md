@@ -41,6 +41,7 @@ Recheck them with `python tests/check_ai_claims.py`.
 - **Official score: 11 of 12**, from the first full run on 24 December 2026 with `gemini-3.5-flash-lite`. The prompt was not changed afterwards.
 - **Correct:** nine questions answered with the right numbers. The chat also correctly said that its data could not answer Q10 (duplicates) and Q11 (UTC rows).
 - **Wrong: Q8**, "Of customers with at least one night order, what percent placed 2 or more?" The chat said 97.97%. The correct answer is 85.72%. Its query found the night customers but then counted all their orders, day and night. It should have counted night orders only.
+- **Unclear wording in Q8:** my test question did not say "2 or more night orders", so it was partly unclear. The score stays at 11 of 12, and the test was not rerun.
 - **How it was scored:** the script compares the numbers in the query result with the verified answers.
 - **Earlier attempt:** the same day, `gemini-3.8-flash` was overloaded and failed before answering any question, so it has no score. In the official run, three temporary server errors were retried. No wrong answer was retried.
 
@@ -82,4 +83,5 @@ Decisions I made:
 - Claude drafted the report and the script that builds the PDF. Its tables and code come straight from the outputs folder and notebook 03.
 - Claude measured the effect of the time zone fix (notebook 01): without it, 8,769 night orders would have been counted as day orders.
 - Claude wrote the README and tested its steps in a fresh copy of the repo with a new Python environment. The results matched.
+- Claude ran the final check: the figures in the report and memo match the output files, a fresh copy gives the same 12 answers, and no keys are in the Git history.
 - Claude found a typo in the example key file (`MINI_API_KEY`) and corrected it to `GEMINI_API_KEY`.
