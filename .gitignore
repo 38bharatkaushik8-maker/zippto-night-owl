@@ -2,3 +2,5 @@
 .streamlit/secrets.toml
 __pycache__/
 .ipynb_checkpoints/
+.venv/
+data/clean/dashboard_orders.csv
