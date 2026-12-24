@@ -44,15 +44,17 @@ def correct(result, expected):
 
 
 def ask_patiently(llm, con, question):
-    """Wait once and retry if the free per-minute limit is hit."""
-    try:
-        return ai.ask(llm, con, question)
-    except errors.APIError as e:
-        if e.code != 429:
-            raise
-        print("   free limit hit, waiting 65 seconds...")
-        time.sleep(65)
-        return ai.ask(llm, con, question)
+    """Wait and retry when the free limit (429) or a temporary server error (5xx) gets in the way.
+
+    This never retries a wrong answer: the first answer Gemini completes is the one that is scored."""
+    for wait in (30, 65, 120, 300, None):
+        try:
+            return ai.ask(llm, con, question)
+        except errors.APIError as e:
+            if wait is None or not (e.code == 429 or e.code >= 500):
+                raise
+            print(f"   Gemini error {e.code}, waiting {wait} seconds...")
+            time.sleep(wait)
 
 
 def main():
