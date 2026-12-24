@@ -1,0 +1,9 @@
+city,experiment_group,users,city_users,orders,margin_ex_fee
+Bengaluru,control,7119,14374,4731,174245.97
+Bengaluru,free_delivery,7255,14374,5339,204863.31
+Gurugram,control,3798,7527,2385,86047.11
+Gurugram,free_delivery,3729,7527,2854,104147.94
+Hyderabad,control,3731,7458,2406,92096.06
+Hyderabad,free_delivery,3727,7458,2655,99057.76
+Mumbai,control,6254,12641,4067,150203.85
+Mumbai,free_delivery,6387,12641,4906,178899.57

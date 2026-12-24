@@ -1,0 +1,5 @@
+method,avg_error_pct,worst_error_pct,forecasts_tested
+Last week repeated,1.27,2.8,10
+Fading launch curve,1.87,3.37,10
+Average of last 4 weeks,3.45,6.44,10
+Straight-line trend,6.11,11.18,10
