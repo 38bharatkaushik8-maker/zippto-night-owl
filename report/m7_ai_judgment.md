@@ -17,7 +17,8 @@
 - **One margin formula:** the notebooks and the app both take their margin from `src/margin.py`.
 - **Totals that must match:** the night store cost spread over orders adds up to the full ₹2,060,800 (16 stores x 56 nights x ₹2,300).
 - **Chat safety:** it can only run a single read-only query. In a test, it blocked every attempt to change data, read files or run a very slow query (`tests/check_chat_safety.py`).
-- **Chat score:** [PLACEHOLDER: chat score on the 12 business questions]
+- **Chat score:** 11 of 12 business questions on the first full run, using `gemini-3.5-flash-lite`. Two of the 11 were questions the app's data cannot answer, and the chat correctly said so.
+- **The one wrong answer (Q8, night repeat rate):** it said 97.97%, but the answer is 85.72%. It counted all orders by night customers, including day orders, instead of night orders only. This is why the app always shows the query.
 
 ## Where AI was wrong
 

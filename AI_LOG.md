@@ -7,7 +7,7 @@ How AI was used in this project, and how its work was checked. The summary is in
 | Tool | Used for |
 |---|---|
 | Claude | Helping to build the code, notebooks, app and written drafts |
-| Gemini (`gemini-3.8-flash`) | Writing the SQL and the short answers on the "Ask the data" page |
+| Gemini (`gemini-3.5-flash-lite`) | Writing the SQL and the short answers on the "Ask the data" page |
 
 ## Work and checks
 
@@ -20,7 +20,7 @@ How AI was used in this project, and how its work was checked. The summary is in
 | Forecast | Four methods tested on weeks they had not seen | notebook 05, `outputs/forecast_backtest.csv` |
 | App | All five pages and the four ready-made questions opened without errors | `app/` |
 | Chat safety | 12 unsafe or broken queries were all blocked | `tests/check_chat_safety.py` |
-| Chat answers | Not scored yet | `tests/eval_ask.py` |
+| Chat answers | 11 of 12 correct on the first full run | `tests/eval_ask.py`, `outputs/ask_eval.csv` |
 | M6 memo | City figures recalculated from the outputs folder | `report/cfo_memo.md`, `outputs/whatif_city.csv` |
 
 ## Mistakes the AI made
@@ -35,6 +35,29 @@ How AI was used in this project, and how its work was checked. The summary is in
 | 6 | Expected a fading curve to forecast best | Repeating the last week did better: 1.27% error against 1.87% |
 
 Recheck them with `python tests/check_ai_claims.py`.
+
+## Chat score
+
+- **Official score: 11 of 12**, from the first full run on 24 December 2026 with `gemini-3.5-flash-lite`. The prompt was not changed afterwards.
+- **Correct:** nine questions answered with the right numbers. The chat also correctly said that its data could not answer Q10 (duplicates) and Q11 (UTC rows).
+- **Wrong: Q8**, "Of customers with at least one night order, what percent placed 2 or more?" The chat said 97.97%. The correct answer is 85.72%. Its query found the night customers but then counted all their orders, day and night. It should have counted night orders only.
+- **How it was scored:** the script compares the numbers in the query result with the verified answers.
+- **Earlier attempt:** the same day, `gemini-3.8-flash` was overloaded and failed before answering any question, so it has no score. In the official run, three temporary server errors were retried. No wrong answer was retried.
+
+The Q8 query:
+
+```sql
+WITH night_customers AS (
+  SELECT DISTINCT customer_id FROM orders WHERE band = 'night'
+), customer_orders AS (
+  SELECT c.customer_id, count(o.order_id) AS order_count
+  FROM night_customers c
+  JOIN orders o ON c.customer_id = o.customer_id   -- missing: AND o.band = 'night'
+  GROUP BY c.customer_id
+)
+SELECT round(100.0 * sum(CASE WHEN order_count >= 2 THEN 1 ELSE 0 END) / count(*), 2) AS repeat_rate_pct
+FROM customer_orders
+```
 
 ## My part
 
@@ -58,4 +81,5 @@ Decisions I made:
 - Claude found that step 7 of the cleaning log wrongly said all 123 duplicate refunds were in both systems. Only 50 were. The label was fixed, and no numbers changed.
 - Claude drafted the report and the script that builds the PDF. Its tables and code come straight from the outputs folder and notebook 03.
 - Claude measured the effect of the time zone fix (notebook 01): without it, 8,769 night orders would have been counted as day orders.
+- Claude wrote the README and tested its steps in a fresh copy of the repo with a new Python environment. The results matched.
 - Claude found a typo in the example key file (`MINI_API_KEY`) and corrected it to `GEMINI_API_KEY`.
