@@ -1,12 +1,12 @@
-2026-12-24 22:49:21,441 orders.csv loaded: 340249 rows
-2026-12-24 22:49:21,533 step 1 | test orders | before=340249 removed=917 changed=0 after=339332
-2026-12-24 22:49:21,600 step 2 | city spellings | before=339332 removed=0 changed=102084 after=339332
-2026-12-24 22:49:21,722 step 3 | UTC timestamps mixed with IST | before=339332 removed=0 changed=101970 after=339332
-2026-12-24 22:49:21,800 step 4 | refunds as REFUNDED rows with -R suffix | before=339332 removed=10128 changed=0 after=329204
-2026-12-24 22:49:22,387 step 5 | exact duplicate order rows | before=329204 removed=2069 changed=0 after=327135
-2026-12-24 22:49:22,944 step 6 | same order logged in app and legacy_pos | before=327135 removed=1493 changed=0 after=325642
-2026-12-24 22:49:22,977 step 7 | duplicate refund rows (same system or both) | before=10128 removed=123 changed=0 after=10005
-2026-12-24 22:49:24,772 step 8 | refunds with no matching order | before=10005 removed=0 changed=0 after=10005
-2026-12-24 22:49:24,853 step 9 | rider city vs order city | before=325642 removed=0 changed=0 after=325642
-2026-12-24 22:49:24,853 step 10 | store city vs order city | before=325642 removed=0 changed=0 after=325642
-2026-12-24 22:49:25,104 step 11 | orders from unknown customers | before=325642 removed=0 changed=0 after=325642
+2026-12-24 23:01:32,729 orders.csv loaded: 340249 rows
+2026-12-24 23:01:32,817 step 1 | test orders | before=340249 removed=917 changed=0 after=339332
+2026-12-24 23:01:32,886 step 2 | city spellings | before=339332 removed=0 changed=102084 after=339332
+2026-12-24 23:01:33,014 step 3 | UTC timestamps mixed with IST | before=339332 removed=0 changed=101970 after=339332
+2026-12-24 23:01:33,095 step 4 | refunds as REFUNDED rows with -R suffix | before=339332 removed=10128 changed=0 after=329204
+2026-12-24 23:01:33,638 step 5 | exact duplicate order rows | before=329204 removed=2069 changed=0 after=327135
+2026-12-24 23:01:34,114 step 6 | same order logged in app and legacy_pos | before=327135 removed=1493 changed=0 after=325642
+2026-12-24 23:01:34,154 step 7 | duplicate refund rows (same system or both) | before=10128 removed=123 changed=0 after=10005
+2026-12-24 23:01:36,131 step 8 | refunds with no matching order | before=10005 removed=0 changed=0 after=10005
+2026-12-24 23:01:36,228 step 9 | rider city vs order city | before=325642 removed=0 changed=0 after=325642
+2026-12-24 23:01:36,229 step 10 | store city vs order city | before=325642 removed=0 changed=0 after=325642
+2026-12-24 23:01:36,492 step 11 | orders from unknown customers | before=325642 removed=0 changed=0 after=325642
