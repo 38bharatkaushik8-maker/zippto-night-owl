@@ -117,11 +117,11 @@ def main():
            n_o, n_cross_orders, 0, "removed")
     assert orders["order_id"].is_unique
 
-    # 7. Refund duplicates: same refund logged in both systems.
+    # 7. Refund duplicates: some are in both systems, others repeat within one system.
     n_refund_before = len(refunds)
     n_exact_ref = int(refunds.duplicated(["order_id", "refund_gmv", "created_at_ist"]).sum())
     refunds = refunds.drop_duplicates(["order_id", "refund_gmv", "created_at_ist"])
-    record(7, "refund rows logged in both systems",
+    record(7, "duplicate refund rows (same system or both)",
            "duplicate on linked order_id, refund amount and IST time, keep first",
            n_refund_before, n_exact_ref, 0, "removed")
 
