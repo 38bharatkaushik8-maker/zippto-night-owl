@@ -8,7 +8,7 @@
 - **Free delivery made it worse:** it brought 14.85% more night orders but earned ₹12.48 less per customer.
 - **What to do:** stop free night delivery, keep Bengaluru, run Mumbai as a trial, and pause Gurugram and Hyderabad.
 
-**Live dashboard:** [PLACEHOLDER: dashboard link]
+**Live dashboard:** [https://zippto-night-owl-oqdyjnxmx3cpgol89fzszd.streamlit.app/](https://zippto-night-owl-oqdyjnxmx3cpgol89fzszd.streamlit.app/)
 
 **Code and data:** [{{repo}}]({{repo}})
 
@@ -98,7 +98,7 @@ Margin here is **before** store cost, because a store costs the same to open whi
 
 ## M5: Dashboard and extra analysis
 
-The dashboard has five pages: overview, experiment, forecast, what-if and a chat that answers questions about the data. Link: [PLACEHOLDER: dashboard link]
+The dashboard has five pages: overview, experiment, forecast, what-if and a chat that answers questions about the data. Link: [https://zippto-night-owl-oqdyjnxmx3cpgol89fzszd.streamlit.app/](https://zippto-night-owl-oqdyjnxmx3cpgol89fzszd.streamlit.app/)
 
 - **Forecast:** about 3,538 night orders a week for the next 4 weeks, or 14,152 in total (range 13,607 to 14,697), if nothing changes. Four methods were tested, and repeating the last week had the lowest average error (1.27%).
 - **Day orders:** night customers do not order more by day. Both groups placed 3.44 day orders each since launch.
