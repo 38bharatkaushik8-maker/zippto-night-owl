@@ -103,6 +103,13 @@ The dashboard has five pages: overview, experiment, forecast, what-if and a chat
 - **Forecast:** about 3,538 night orders a week for the next 4 weeks, or 14,152 in total (range 13,607 to 14,697), if nothing changes. Four methods were tested, and repeating the last week had the lowest average error (1.27%).
 - **Day orders:** night customers do not order more by day. Both groups placed 3.44 day orders each since launch.
 
+### Ask the data
+
+A user types a question in plain language. Gemini turns it into one SQL query, and the app runs that query on the cleaned data and shows it, so anyone can check it.
+
+- **Safety:** the chat only runs a single read-only query. In a test, all 12 unsafe or broken queries were blocked.
+- **Accuracy:** it got 11 of 12 business questions right on the first full run, using `gemini-3.5-flash-lite`. It missed Q8 (night repeat rate) because it counted day orders too. The wording of that question was also partly unclear.
+
 <div class="page"></div>
 
 ## M6: Memo to the CFO
@@ -116,8 +123,6 @@ The dashboard has five pages: overview, experiment, forecast, what-if and a chat
 {{m7}}
 
 The full record is in [AI_LOG.md]({{repo}}/blob/main/AI_LOG.md).
-
-<div class="page"></div>
 
 ## Appendix: the code behind each answer
 

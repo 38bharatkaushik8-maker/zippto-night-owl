@@ -3,22 +3,18 @@
 ## Where AI helped
 
 - **Claude** helped build the project: the code, notebooks, app and written drafts.
-- **Gemini** powers the "Ask the data" page. It turns a question into one SQL query. The app runs that query on the cleaned data and shows it, so anyone can check it.
 
 ## My part
 
 - I asked for a full check of all results and assumptions. It found the Q12 rounding error and the wrong store advice.
 - I questioned claims and assumptions: the rider shortage, why store cost applies only at night, and whether AOV used night orders only.
-- I made the final choices, such as leaving test rows out of the duplicate count (Q10) and using Gemini's free tier to avoid cost.
+- I made the final choices, such as leaving test rows out of the duplicate count (Q10).
 
 ## How I checked it
 
 - **Full rerun:** the cleaning and all five notebooks were run again in a separate copy. The results matched the saved ones.
 - **One margin formula:** the notebooks and the app both take their margin from `src/margin.py`.
 - **Totals that must match:** the night store cost spread over orders adds up to the full ₹2,060,800 (16 stores x 56 nights x ₹2,300).
-- **Chat safety:** it can only run a single read-only query. In a test, it blocked every attempt to change data, read files or run a very slow query (`tests/check_chat_safety.py`).
-- **Chat score:** 11 of 12 business questions on the first full run, using `gemini-3.5-flash-lite`. Two of the 11 were questions the app's data cannot answer, and the chat correctly said so.
-- **The one wrong answer (Q8, night repeat rate):** it said 97.97%, but the answer is 85.72%. It counted all orders by night customers, including day orders, instead of night orders only. The test question was partly unclear: it did not say "2 or more night orders". I kept the score at 11 of 12. Mistakes like this are why the app always shows the query.
 
 ## Where AI was wrong
 
